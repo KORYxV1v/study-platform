@@ -1,0 +1,77 @@
+name: Deploy site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch site files
+        run: |
+          mkdir -p site
+          cd site
+          CB=$(date +%s%N)
+          curl -sL -o "a14.mp3" "https://drive.usercontent.google.com/download?id=1hHZKHV9jKpApGPIXZI3KMR-RrWIU_LsF&export=download&confirm=t&cb=$CB"
+          curl -sL -o "a17.mp3" "https://drive.usercontent.google.com/download?id=1AXhfzKXceQ8-ndK3sQ4herusvlSYTt0t&export=download&confirm=t&cb=$CB"
+          curl -sL -o "a18.mp3" "https://drive.usercontent.google.com/download?id=1LlpG_VEltdjsbqnp8m0debjQoPx0W_rT&export=download&confirm=t&cb=$CB"
+          curl -sL -o "a19.mp3" "https://drive.usercontent.google.com/download?id=1iXl5yMDVsBIPIW-Fy8YvxWIsP2zf0jRr&export=download&confirm=t&cb=$CB"
+          curl -sL -o "a20.mp3" "https://drive.usercontent.google.com/download?id=1fzkfx8622TA6SaxgAiYsOfGHAlwsm5A5&export=download&confirm=t&cb=$CB"
+          curl -sL -o "a3.mp3" "https://drive.usercontent.google.com/download?id=1MbR99RdU1N38mOPIMko1JWFmQPS_uhXF&export=download&confirm=t&cb=$CB"
+          curl -sL -o "a6.mp3" "https://drive.usercontent.google.com/download?id=17gbMhM9iS2D09afKy0rGFExfJrYEBFyU&export=download&confirm=t&cb=$CB"
+          curl -sL -o "a7.mp3" "https://drive.usercontent.google.com/download?id=11Ibjjh0LksU7ePHI_gZFZ4W7O00IxPkm&export=download&confirm=t&cb=$CB"
+          curl -sL -o "a8.mp3" "https://drive.usercontent.google.com/download?id=1Zo0hYmRZZGQKuXDjHp_HNGP-GrZAkZfT&export=download&confirm=t&cb=$CB"
+          curl -sL -o "a9.mp3" "https://drive.usercontent.google.com/download?id=1i0ba0IWrYUPu6x9Az374XZCK5_fjy8PZ&export=download&confirm=t&cb=$CB"
+          curl -sL -o "ar-400.ttf" "https://drive.usercontent.google.com/download?id=1dAEZzdIzjC2VWGtvjBiUd40Zx9v1_1Nc&export=download&confirm=t&cb=$CB"
+          curl -sL -o "ar-500.ttf" "https://drive.usercontent.google.com/download?id=1eUu7PnXLlTpCzJCzxG1XLZnjBhCav2VA&export=download&confirm=t&cb=$CB"
+          curl -sL -o "ar-700.ttf" "https://drive.usercontent.google.com/download?id=1L_6l3H-F8-UqJE7maiLOAFyp447PSE3n&export=download&confirm=t&cb=$CB"
+          curl -sL -o "index.css" "https://drive.usercontent.google.com/download?id=1bWziNQ5z8rl99aJYXa4Ypxaz_lKL18lE&export=download&confirm=t&cb=$CB"
+          curl -sL -o "index.html" "https://drive.usercontent.google.com/download?id=13MQie8M_EC4tJshOvKxz9A824W9WYyso&export=download&confirm=t&cb=$CB"
+          curl -sL -o "index.js" "https://drive.usercontent.google.com/download?id=188D5DPM5mgemzmgB-lLRUgMdBwmEhc6p&export=download&confirm=t&cb=$CB"
+          curl -sL -o "m1.mp3" "https://drive.usercontent.google.com/download?id=1ZWIinQojx0HGQk_E92M8V_fWk0xKV7Oz&export=download&confirm=t&cb=$CB"
+          curl -sL -o "m2.mp3" "https://drive.usercontent.google.com/download?id=1UfL9jGIhCKm--Mx6KWqvwBFQgc-hy_Tg&export=download&confirm=t&cb=$CB"
+          curl -sL -o "m3.mp3" "https://drive.usercontent.google.com/download?id=1OWSDS7f_oxCpWDY4ii_l30M-HHbCuU4T&export=download&confirm=t&cb=$CB"
+          curl -sL -o "m4.mp3" "https://drive.usercontent.google.com/download?id=1iV2R_6wObo6ajllIfklS36iXM3JIoeEz&export=download&confirm=t&cb=$CB"
+          curl -sL -o "pa7.mp3" "https://drive.usercontent.google.com/download?id=1RPO4iuuqvXJfyvCLf9pW4dM8nnKfWmzZ&export=download&confirm=t&cb=$CB"
+          curl -sL -o "pa7b.mp3" "https://drive.usercontent.google.com/download?id=1Uk6g9Sv52hiTc7U6GfkzPE6D5NiX--Yb&export=download&confirm=t&cb=$CB"
+          mkdir -p pdfs
+          curl -sL -o "pdfs/a1.pdf" "https://drive.usercontent.google.com/download?id=1P0AG8wF1QKRmCAc6bQfA6DOouAH9foNy&export=download&confirm=t&cb=$CB"
+          curl -sL -o "pdfs/a2.pdf" "https://drive.usercontent.google.com/download?id=1NUo1rV3nO6cEeRYf8bSWP2xSg9Oyhtwz&export=download&confirm=t&cb=$CB"
+          curl -sL -o "pdfs/a3.pdf" "https://drive.usercontent.google.com/download?id=1aeW11cTR-nsxeCTW-Dfb9eq5CidK4QuQ&export=download&confirm=t&cb=$CB"
+          curl -sL -o "pdfs/a4.pdf" "https://drive.usercontent.google.com/download?id=1YX3MSb0drzvT5bHtbLZZVVKpboFCU1hB&export=download&confirm=t&cb=$CB"
+          curl -sL -o "pdfs/a5.pdf" "https://drive.usercontent.google.com/download?id=1nHlK9FecIyDc0x7Tjhv_wdc73V-a5AKK&export=download&confirm=t&cb=$CB"
+          curl -sL -o "pdfs/a6.pdf" "https://drive.usercontent.google.com/download?id=1gzKbJwoJc4LHVKbfbyda1rAGKZaBfFyx&export=download&confirm=t&cb=$CB"
+          curl -sL -o "pdfs/a7.pdf" "https://drive.usercontent.google.com/download?id=1YSv9Td114dEjGi028p_FgTsRSG2Jr21k&export=download&confirm=t&cb=$CB"
+          curl -sL -o "pdfs/a8.pdf" "https://drive.usercontent.google.com/download?id=1-GGbf69rgZ1doIidPgfh7kgD18RiBNF_&export=download&confirm=t&cb=$CB"
+          curl -sL -o "pdfs/a9.pdf" "https://drive.usercontent.google.com/download?id=11jindxfMY_gdn_P8bcUjD79BDIo0KCvS&export=download&confirm=t&cb=$CB"
+          curl -sL -o "pdfs/a10.pdf" "https://drive.usercontent.google.com/download?id=10-piu7tsRL2vQJkPnFEIkbmTbwWIFoK2&export=download&confirm=t&cb=$CB"
+          curl -sL -o "pdfs/a11.pdf" "https://drive.usercontent.google.com/download?id=1O12EE65SWF-Qm695-LPcLPYL_6be_lWp&export=download&confirm=t&cb=$CB"
+          curl -sL -o "pdfs/a12.pdf" "https://drive.usercontent.google.com/download?id=1FKQ7VTfV82wkmk9FVaQGCD3ttvN2unYK&export=download&confirm=t&cb=$CB"
+          curl -sL -o "pdfs/a13.pdf" "https://drive.usercontent.google.com/download?id=1Hzqp7LGtJZtCD5qq84N04-RJVQLdZZmi&export=download&confirm=t&cb=$CB"
+          curl -sL -o "pdfs/a14.pdf" "https://drive.usercontent.google.com/download?id=1rxASgl82bLl8A2YagGxgCMPklGBWmRbm&export=download&confirm=t&cb=$CB"
+          curl -sL -o "pdfs/a15.pdf" "https://drive.usercontent.google.com/download?id=1sfPk5US07Kfa5LRyopHIpMyUpX61wuxT&export=download&confirm=t&cb=$CB"
+          curl -sL -o "pdfs/a16.pdf" "https://drive.usercontent.google.com/download?id=10ZY9WLC28NyQwLW-24NTqZG0oWp_y41b&export=download&confirm=t&cb=$CB"
+          curl -sL -o "pdfs/a17.pdf" "https://drive.usercontent.google.com/download?id=1s9c0wpfyxMO1jg3Egvog6zsO7MucGuMS&export=download&confirm=t&cb=$CB"
+          curl -sL -o "pdfs/a18.pdf" "https://drive.usercontent.google.com/download?id=1VIBYszsyiDEIqG59ciKgk6dkLc8MuozU&export=download&confirm=t&cb=$CB"
+          curl -sL -o "pdfs/a19.pdf" "https://drive.usercontent.google.com/download?id=1nhignRuvWg9ff8w4ur58qxK2gypoAB7Z&export=download&confirm=t&cb=$CB"
+          curl -sL -o "pdfs/a20.pdf" "https://drive.usercontent.google.com/download?id=11tSkrDqRL-Zy_1li-o0pAYJxT3oALb1h&export=download&confirm=t&cb=$CB"
+          ls -l pdfs | head -30
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
