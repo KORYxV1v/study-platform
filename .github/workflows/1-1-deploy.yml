@@ -47,21 +47,6 @@ jobs:
           curl -sL -o "m4.mp3" "https://drive.usercontent.google.com/download?id=1iV2R_6wObo6ajllIfklS36iXM3JIoeEz&export=download&confirm=t&cb=$CB"
           curl -sL -o "pa7.mp3" "https://drive.usercontent.google.com/download?id=1RPO4iuuqvXJfyvCLf9pW4dM8nnKfWmzZ&export=download&confirm=t&cb=$CB"
           curl -sL -o "pa7b.mp3" "https://drive.usercontent.google.com/download?id=1Uk6g9Sv52hiTc7U6GfkzPE6D5NiX--Yb&export=download&confirm=t&cb=$CB"
-          # lecture video a4 (Kidney transplantation): five Drive parts joined losslessly into a4.mp4
-          curl -sL -o "a4.part1.mp4" "https://drive.usercontent.google.com/download?id=1y6CDvb-zNUQmI-eh6M2rj5EBRsv1ga2k&export=download&confirm=t&cb=$CB"
-          curl -sL -o "a4.part2.mp4" "https://drive.usercontent.google.com/download?id=1mJUuvUcU_A1hwW3PkhtNr9XI5lx5Hfu4&export=download&confirm=t&cb=$CB"
-          curl -sL -o "a4.part3.mp4" "https://drive.usercontent.google.com/download?id=11tHaQaGFFp1SV62Pjk-FZ6bmhpO4b5CX&export=download&confirm=t&cb=$CB"
-          curl -sL -o "a4.part4.mp4" "https://drive.usercontent.google.com/download?id=1UlJrLtmM8j98X2BiziwKOJQQHQYEYc4C&export=download&confirm=t&cb=$CB"
-          curl -sL -o "a4.part5.mp4" "https://drive.usercontent.google.com/download?id=104dCa9yz2O3ueyIQ-Ojxp364RnHiEsJl&export=download&confirm=t&cb=$CB"
-          ls -l a4.part*.mp4
-          for f in a4.part*.mp4; do head -c 8 "$f" | grep -q ftyp || { echo "$f is not an mp4"; exit 1; }; done
-          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
-          command -v ffmpeg >/dev/null || { echo "ffmpeg missing"; exit 1; }
-          printf "file 'a4.part1.mp4'\nfile 'a4.part2.mp4'\nfile 'a4.part3.mp4'\nfile 'a4.part4.mp4'\nfile 'a4.part5.mp4'\n" > a4.parts.txt
-          ffmpeg -y -f concat -safe 0 -i a4.parts.txt -c copy a4.mp4
-          rm -f a4.part*.mp4 a4.parts.txt
-          test -s a4.mp4 || { echo "a4.mp4 missing"; exit 1; }
-          ls -l a4.mp4
           mkdir -p pdfs
           curl -sL -o /tmp/manifest.txt "https://drive.usercontent.google.com/download?id=1WHUZKRYBzn6BBty68x1ZcxPbj7Ao__8Z&export=download&confirm=t&cb=$CB"
           test -s /tmp/manifest.txt || { echo "manifest missing"; exit 1; }
